@@ -1,28 +1,48 @@
-const diceImages = {
-    1: "./images/dice1.png",
-    2: "./images/dice2.png",
-    3: "./images/dice3.png",
-    4: "./images/dice4.png",
-    5: "./images/dice5.png",
-    6: "./images/dice6.png"
+// Cache DOM elements
+const dice1 = document.getElementById("dice1");
+const dice2 = document.getElementById("dice2");
+const resultHeading = document.getElementById("result");
+
+function showDiceFace(diceContainer, faceNumber) {
+  // Hide all faces
+  const faces = diceContainer.querySelectorAll(".dice-face");
+  faces.forEach((face) => face.classList.remove("active"));
+
+  // Show the selected face (faceNumber - 1 because array is 0-indexed)
+  faces[faceNumber - 1].classList.add("active");
 }
 
-const randomIndex1 = Math.floor(Math.random() * 6) + 1;
-const randomIndex2 = Math.floor(Math.random() * 6) + 1;
+function rollDice() {
+  // Add rolling animation
+  dice1.classList.add("dice-rolling");
+  dice2.classList.add("dice-rolling");
 
-const selectedImage1 = diceImages[randomIndex1];
-const selectedImage2 = diceImages[randomIndex2];
+  // Generate random numbers
+  const roll1 = Math.floor(Math.random() * 6) + 1;
+  const roll2 = Math.floor(Math.random() * 6) + 1;
 
-const chosenImage1 = document.querySelector(".img1");
-chosenImage1.setAttribute("src", selectedImage1);
+  // Small delay for animation effect
+  setTimeout(() => {
+    // Show the rolled faces
+    showDiceFace(dice1, roll1);
+    showDiceFace(dice2, roll2);
 
-const chosenImage2 = document.querySelector(".img2");
-chosenImage2.setAttribute("src", selectedImage2);
+    // Remove animation class
+    dice1.classList.remove("dice-rolling");
+    dice2.classList.remove("dice-rolling");
 
-if (randomIndex1 === randomIndex2) {
-    document.querySelector("h1").innerHTML = "Draw!";
-} else if (randomIndex1 > randomIndex2) {
-    document.querySelector("h1").innerHTML = "🚩Player 1 Wins!";
-} else {
-    document.querySelector("h1").innerHTML = "Player 2 Wins!🚩";
+    // Determine winner and update heading
+    if (roll1 === roll2) {
+      resultHeading.textContent = "🤝 Draw!";
+    } else if (roll1 > roll2) {
+      resultHeading.textContent = "🚩 Player 1 Wins!";
+    } else {
+      resultHeading.textContent = "Player 2 Wins! 🚩";
+    }
+  }, 300);
 }
+
+// Initialize with first roll
+document.addEventListener("DOMContentLoaded", () => {
+  rollDice();
+});
