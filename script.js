@@ -12,6 +12,20 @@ function showDiceFace(diceContainer, faceNumber) {
   faces[faceNumber - 1].classList.add("active");
 }
 
+function initializeDice() {
+  // Show initial placeholder faces or blank dice
+  // Option 1: Show question mark dice (if you have them)
+  // showDiceFace(dice1, 1); // or whatever placeholder you want
+  // showDiceFace(dice2, 1);
+  
+  // Option 2: Hide all faces initially (recommended)
+  const allFaces = document.querySelectorAll(".dice-face");
+  allFaces.forEach(face => face.classList.remove("active"));
+  
+  // Set initial message
+  resultHeading.textContent = "🎲 Click 'Roll Dice' to Start! 🎲";
+}
+
 function rollDice() {
   // Add rolling animation
   dice1.classList.add("dice-rolling");
@@ -42,7 +56,7 @@ function rollDice() {
   }, 300);
 }
 
-// Initialize with first roll
+// Initialize game when DOM is loaded (but don't auto-roll)
 document.addEventListener("DOMContentLoaded", () => {
-  rollDice();
+  initializeDice();
 });
